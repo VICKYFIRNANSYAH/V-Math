@@ -72,7 +72,7 @@ export default function GraphPage() {
 
   return (
     <div className="p-6 space-y-6">
-      <h1 className="text-2xl font-bold">Grafik Fungsi</h1>
+      <h1 className="text-2xl font-bold">Grafik Fungsi Pergeseran</h1>
 
       {/* INPUT PANEL */}
       <div className="space-y-4">

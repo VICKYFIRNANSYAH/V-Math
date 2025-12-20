@@ -18,8 +18,8 @@ export default function DerivativePage() {
   }, [expression]);
 
   useEffect(() => {
-    if (editableRef.current) {
-      editableRef.current.innerText = expression;
+    if (editableRef.current && editableRef.current.textContent !== expression) {
+      editableRef.current.textContent = expression;
     }
   }, [expression]);
 
@@ -44,7 +44,10 @@ export default function DerivativePage() {
           contentEditable
           suppressContentEditableWarning
           onFocus={openKeyboard}
-          onInput={(e) => setExpression(e.currentTarget.textContent || "")}
+          onInput={(e) => {
+            const text = e.currentTarget.textContent || "";
+            setExpression(text);
+          }}
           className="w-full min-h-11 border rounded px-3 py-2
                      focus:outline-none focus:ring focus:ring-blue-200"
         />

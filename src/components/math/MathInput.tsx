@@ -1,10 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { MathfieldElement } from "mathlive";
-import "mathlive";
-
-MathfieldElement.fontsDirectory = "/mathlive/fonts";
 
 type Props = {
   value: string;
@@ -12,31 +8,50 @@ type Props = {
 };
 
 export default function MathInput({ value, onChange }: Props) {
-  const ref = useRef<any>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const mfRef = useRef<any>(null);
 
   useEffect(() => {
-    if (!ref.current) return;
+    let alive = true;
 
-    const el = ref.current;
-    el.value = value;
+    import("mathlive").then((mathlive) => {
+      if (!alive || !hostRef.current) return;
 
-    const handler = () => onChange(el.value);
-    el.addEventListener("input", handler);
+      (mathlive as any).MathfieldElement.fontsDirectory = "/mathlive/fonts";
 
-    return () => el.removeEventListener("input", handler);
+      if (hostRef.current.childElementCount > 0) return;
+
+      const mf = new mathlive.MathfieldElement();
+      mfRef.current = mf;
+
+      const mfa = mf as any;
+      mfa.smartMode = true;
+      mfa.virtualKeyboardMode = "onfocus";
+      mfa.virtualKeyboardTheme = "material";
+      mfa.value = value;
+
+      mf.addEventListener("input", () => {
+        onChange(mf.value);
+      });
+
+      hostRef.current.appendChild(mf);
+    });
+
+    return () => {
+      alive = false;
+      mfRef.current?.remove?.();
+    };
   }, []);
 
   useEffect(() => {
-    if (ref.current && ref.current.value !== value) {
-      ref.current.value = value;
+    if (mfRef.current && mfRef.current.value !== value) {
+      mfRef.current.value = value;
     }
   }, [value]);
 
   return (
-    <math-field
-      ref={ref}
-      class="w-full min-h-14 rounded border px-3 py-2 text-lg"
-      virtual-keyboard-mode="onfocus"
-    />
+    <div className="border rounded-lg p-3 bg-white">
+      <div ref={hostRef} />
+    </div>
   );
 }

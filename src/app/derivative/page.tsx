@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import MathInput from "@/components/math/MathInput.client";
+import MathInput from "@/components/math/MathInput";
 import { computeDerivative } from "@/lib/derivative";
 
 export default function DerivativePage() {

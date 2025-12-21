@@ -1,20 +1,13 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
+import MathInput from "@/components/math/MathInput.client";
 import { computeDerivative } from "@/lib/derivative";
-import { useKeyboard } from "@/context/KeyboardContext";
 
 export default function DerivativePage() {
-  const [expression, setExpression] = useState("");
+  const [latex, setLatex] = useState("\\sin(x)");
   const [result, setResult] = useState<any>(null);
-  const editableRef = useRef<HTMLDivElement>(null);
-
-  const { openKeyboard, setTarget } = useKeyboard();
-
-  const handleCalculate = () => {
-    setResult(computeDerivative(expression));
-  };
 
   return (
     <motion.div
@@ -27,28 +20,10 @@ export default function DerivativePage() {
       <div className="bg-white border rounded-lg p-4 space-y-3">
         <label className="text-sm text-gray-600">Masukkan fungsi f(x)</label>
 
-        {/* INPUT EDITABLE */}
-        <div
-          ref={editableRef}
-          contentEditable
-          suppressContentEditableWarning
-          onFocus={() => {
-            setTarget({
-              get: () => expression,
-              set: setExpression,
-            });
-            openKeyboard();
-          }}
-          onInput={(e) => {
-            const text = e.currentTarget.textContent || "";
-            setExpression(text);
-          }}
-          className="w-full min-h-11 border rounded px-3 py-2
-                     focus:outline-none focus:ring focus:ring-blue-200"
-        />
+        <MathInput value={latex} onChange={setLatex} />
 
         <button
-          onClick={handleCalculate}
+          onClick={() => setResult(computeDerivative(latex))}
           className="w-full bg-blue-600 text-white py-2 rounded"
         >
           Hitung Turunan
@@ -57,16 +32,10 @@ export default function DerivativePage() {
 
       {result && (
         <div className="mt-6 bg-white border rounded-lg p-4">
-          {result.success ? (
-            <>
-              <p>f(x) = {result.original}</p>
-              <p className="text-blue-600 font-semibold">
-                f′(x) = {result.derivative}
-              </p>
-            </>
-          ) : (
-            <p className="text-red-500">{result.error}</p>
-          )}
+          <p>f(x) = {result.original}</p>
+          <p className="text-blue-600 font-semibold">
+            f′(x) = {result.derivative}
+          </p>
         </div>
       )}
     </motion.div>

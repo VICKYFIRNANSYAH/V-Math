@@ -1,27 +1,16 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { computeDerivative } from "@/lib/derivative";
-import { useMathKeyboard } from "@/context/MathKeyboardContext";
+import { useKeyboard } from "@/context/KeyboardContext";
 
 export default function DerivativePage() {
   const [expression, setExpression] = useState("");
   const [result, setResult] = useState<any>(null);
   const editableRef = useRef<HTMLDivElement>(null);
 
-  const { openKeyboard, bind, unbind } = useMathKeyboard();
-
-  useEffect(() => {
-    bind({ value: expression, setValue: setExpression });
-    return () => unbind();
-  }, [expression]);
-
-  useEffect(() => {
-    if (editableRef.current && editableRef.current.textContent !== expression) {
-      editableRef.current.textContent = expression;
-    }
-  }, [expression]);
+  const { openKeyboard, setTarget } = useKeyboard();
 
   const handleCalculate = () => {
     setResult(computeDerivative(expression));
@@ -38,12 +27,18 @@ export default function DerivativePage() {
       <div className="bg-white border rounded-lg p-4 space-y-3">
         <label className="text-sm text-gray-600">Masukkan fungsi f(x)</label>
 
-        {/* CONTENT EDITABLE */}
+        {/* INPUT EDITABLE */}
         <div
           ref={editableRef}
           contentEditable
           suppressContentEditableWarning
-          onFocus={openKeyboard}
+          onFocus={() => {
+            setTarget({
+              get: () => expression,
+              set: setExpression,
+            });
+            openKeyboard();
+          }}
           onInput={(e) => {
             const text = e.currentTarget.textContent || "";
             setExpression(text);

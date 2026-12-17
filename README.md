@@ -1,3 +1,10 @@
+# V-Math
+
+Platform matematika interaktif berbasis web: kalkulator, grafik fungsi, limit, integral, dan turunan.
+
+- Buka aplikasi: https://v-math.firnansyah.web.id
+- Panduan penggunaan: [Buku Panduan V-Math (PDF)](docs/Buku-Panduan-V-Math.pdf)
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

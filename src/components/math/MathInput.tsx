@@ -17,7 +17,7 @@ export default function MathInput({ value, onChange }: Props) {
     import("mathlive").then((mathlive) => {
       if (!alive || !hostRef.current) return;
 
-      (mathlive as any).MathfieldElement.fontsDirectory = "/mathlive/fonts";
+      (mathlive as any).MathfieldElement.fontsDirectory = `${process.env.NEXT_PUBLIC_BASE_PATH}/mathlive/fonts`;
 
       if (hostRef.current.childElementCount > 0) return;
 
